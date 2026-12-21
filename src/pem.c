@@ -786,12 +786,11 @@ _libssh2_openssh_pem_parse(LIBSSH2_SESSION * session,
                                           b64datalen,
                                           decrypted_buf);
 
+out:
     if(b64data) {
         _libssh2_explicit_zero(b64data, b64datalen);
         LIBSSH2_FREE(session, b64data);
     }
-
-out:
 
     return ret;
 }
